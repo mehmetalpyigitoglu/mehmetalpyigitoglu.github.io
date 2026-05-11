@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimya Quiz – 11. Sınıf</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --orange: #f97316;
+  --orange-light: #fff7ed;
+  --orange-border: #fed7aa;
+  --black: #0f0f0f;
+  --gray: #6b7280;
+  --gray-light: #f3f4f6;
+  --border: #e5e7eb;
+  --white: #ffffff;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+html, body { min-height:100%; }
+body {
+  font-family: var(--sans);
+  background: #fafaf9;
+  color: var(--black);
+  min-height: 100vh;
+}
+.shell {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.screen { display:none; }
+.screen.active { display:flex; flex-direction:column; gap:1.5rem; animation: up .35s ease; }
+@keyframes up { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+/* START */
+.start-hero {
+  background: var(--black);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.start-hero::before {
+  content:''; position:absolute; top:-40px; right:-40px;
+  width:200px; height:200px; background:var(--orange); border-radius:50%; opacity:0.15;
+}
+.start-hero::after {
+  content:''; position:absolute; bottom:-60px; left:60px;
+  width:160px; height:160px; background:var(--orange); border-radius:50%; opacity:0.08;
+}
+.hero-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--orange); margin-bottom:0.75rem;
+}
+.hero-title {
+  font-family:var(--serif); font-size:2.6rem; font-weight:900;
+  line-height:1.05; margin-bottom:0.5rem;
+}
+.hero-sub { font-size:0.88rem; color:#9ca3af; margin-bottom:2rem; line-height:1.6; }
+.hero-stats { display:flex; gap:1rem; }
+.hstat {
+  flex:1; background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:0.9rem 0.75rem; text-align:center;
+}
+.hstat .hn { font-family:var(--serif); font-size:1.8rem; font-weight:900; color:var(--orange); line-height:1; }
+.hstat .hl { font-size:0.68rem; color:#9ca3af; margin-top:0.25rem; text-transform:uppercase; letter-spacing:0.06em; }
+
+.topic-list { background:white; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.topic-item {
+  display:flex; align-items:center; gap:0.9rem;
+  padding:0.9rem 1.1rem; border-bottom:1px solid var(--border); font-size:0.9rem;
+}
+.topic-item:last-child { border-bottom:none; }
+.topic-num {
+  width:28px; height:28px; border-radius:8px;
+  background:var(--orange-light); color:var(--orange);
+  font-weight:700; font-size:0.78rem;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.topic-name { font-weight:500; }
+.topic-count { margin-left:auto; font-size:0.75rem; color:var(--gray); }
+
+.btn-start {
+  background:var(--orange); color:white;
+  font-family:var(--sans); font-weight:700; font-size:1.05rem;
+  padding:1.05rem 1.5rem; border:none; border-radius:var(--radius-sm);
+  cursor:pointer; width:100%;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.btn-start:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(249,115,22,0.3); }
+.btn-start:active { transform:translateY(0); }
+
+/* QUIZ */
+.quiz-top { display:flex; align-items:center; justify-content:space-between; }
+.q-label { font-family:var(--serif); font-size:1rem; font-weight:700; color:var(--black); }
+.q-label span { color:var(--orange); }
+.timer-pill {
+  display:flex; align-items:center; gap:0.35rem;
+  background:var(--gray-light); border-radius:20px;
+  padding:0.3rem 0.9rem; font-weight:700; font-size:0.88rem;
+  transition:background 0.2s, color 0.2s;
+}
+.timer-pill.hot { background:#fef2f2; color:var(--red); }
+.prog-track { height:4px; background:var(--border); border-radius:4px; overflow:hidden; }
+.prog-fill { height:100%; background:var(--orange); border-radius:4px; transition:width 0.5s ease; }
+.topic-tag {
+  display:inline-block; font-size:0.72rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:0.08em;
+  color:var(--orange); background:var(--orange-light);
+  border:1px solid var(--orange-border); border-radius:20px; padding:0.25rem 0.75rem;
+}
+.q-card { background:white; border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; }
+.q-text { font-family:var(--serif); font-size:1.08rem; font-weight:400; line-height:1.7; }
+.q-formula {
+  margin-top:0.9rem; background:#f8fafc;
+  border:1px solid var(--border); border-left:3px solid var(--orange);
+  border-radius:0 8px 8px 0; padding:0.65rem 1rem;
+  font-family:'Courier New', monospace; font-size:0.82rem; line-height:1.7;
+  color:#374151; white-space:pre-line;
+}
+.options { display:flex; flex-direction:column; gap:0.55rem; }
+.opt {
+  background:white; border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  padding:0.85rem 1.1rem; cursor:pointer;
+  display:flex; align-items:flex-start; gap:0.85rem;
+  font-size:0.93rem; line-height:1.5;
+  transition:border-color 0.12s, background 0.12s, transform 0.1s; text-align:left;
+  font-family:var(--sans);
+}
+.opt:hover:not(.locked) { border-color:var(--orange); background:var(--orange-light); transform:translateX(2px); }
+.opt.locked { cursor:default; }
+.opt.correct { border-color:var(--green) !important; background:var(--green-light) !important; }
+.opt.wrong   { border-color:var(--red)   !important; background:var(--red-light)   !important; }
+.opt-badge {
+  width:26px; height:26px; flex-shrink:0; border-radius:7px;
+  background:var(--gray-light); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.72rem; font-weight:700; color:var(--gray);
+}
+.opt.correct .opt-badge { background:var(--green); border-color:var(--green); color:white; }
+.opt.wrong   .opt-badge { background:var(--red);   border-color:var(--red);   color:white; }
+.fb-box {
+  border-radius:var(--radius-sm); padding:0.9rem 1.1rem;
+  font-size:0.85rem; line-height:1.65; display:none;
+  border-left:3px solid var(--orange); background:var(--orange-light);
+  white-space:pre-line;
+}
+.fb-box.show { display:block; animation:up .25s ease; }
+.fb-box.ok { border-left-color:var(--green); background:var(--green-light); color:#15803d; }
+.fb-box.no { border-left-color:var(--red);   background:var(--red-light);   color:#b91c1c; }
+.btn-next {
+  background:var(--black); color:white;
+  font-family:var(--sans); font-weight:700; font-size:0.95rem;
+  padding:0.9rem 1.5rem; border:none; border-radius:var(--radius-sm);
+  cursor:pointer; display:none;
+  transition:opacity 0.15s, transform 0.1s;
+}
+.btn-next.show { display:block; }
+.btn-next:hover { opacity:0.85; transform:translateY(-1px); }
+
+/* RESULT */
+.result-banner {
+  background:var(--black); border-radius:24px;
+  padding:2.25rem 1.75rem; color:white; text-align:center;
+  position:relative; overflow:hidden;
+}
+.result-banner::before {
+  content:''; position:absolute; top:-50px; right:-50px;
+  width:200px; height:200px; border-radius:50%;
+  background:var(--orange); opacity:0.12;
+}
+.rb-score { font-family:var(--serif); font-size:4.5rem; font-weight:900; color:var(--orange); line-height:1; }
+.rb-denom { font-size:1.2rem; color:#9ca3af; margin-left:4px; }
+.rb-grade { font-family:var(--serif); font-size:1.5rem; font-weight:700; margin:0.5rem 0 0.25rem; }
+.rb-msg { font-size:0.85rem; color:#9ca3af; }
+.res-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; }
+.rs { background:white; border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; text-align:center; }
+.rs .rn { font-family:var(--serif); font-size:1.8rem; font-weight:900; line-height:1; }
+.rs .rl { font-size:0.68rem; color:var(--gray); text-transform:uppercase; letter-spacing:0.06em; margin-top:0.25rem; }
+.rs.c .rn { color:var(--green); }
+.rs.w .rn { color:var(--red); }
+.rs.t .rn { color:var(--orange); }
+.breakdown { background:white; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.bk-head { padding:0.75rem 1.1rem; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gray); border-bottom:1px solid var(--border); }
+.bk-row { display:flex; align-items:center; gap:0.9rem; padding:0.7rem 1.1rem; border-bottom:1px solid var(--border); font-size:0.83rem; }
+.bk-row:last-child { border-bottom:none; }
+.bk-name { flex:1; font-weight:500; }
+.bk-track { flex:2; height:6px; background:var(--gray-light); border-radius:3px; overflow:hidden; }
+.bk-fill { height:100%; background:var(--orange); border-radius:3px; transition:width 1s ease; }
+.bk-val { font-size:0.72rem; color:var(--gray); min-width:28px; text-align:right; font-weight:700; }
+.btn-again {
+  background:var(--orange); color:white; font-family:var(--sans);
+  font-weight:700; font-size:1rem; padding:1rem 1.5rem; border:none;
+  border-radius:var(--radius-sm); cursor:pointer; width:100%;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.btn-again:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(249,115,22,0.3); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- START -->
+  <div class="screen active" id="s-start">
+    <div class="start-hero">
+      <div class="hero-label">MEB · 11. Sınıf · 2. Dönem</div>
+      <div class="hero-title">Kimya<br><em>Quiz</em></div>
+      <div class="hero-sub">Müfredata göre hazırlanmış 20 soru · Her soruda 30 saniye · Anlık açıklama</div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hn">20</div><div class="hl">Soru</div></div>
+        <div class="hstat"><div class="hn">30s</div><div class="hl">Süre</div></div>
+        <div class="hstat"><div class="hn">4</div><div class="hl">Ünite</div></div>
+      </div>
+    </div>
+    <div class="topic-list">
+      <div class="topic-item"><div class="topic-num">3</div><div class="topic-name">Sıvı Çözeltiler ve Çözünürlük</div><div class="topic-count">4 soru</div></div>
+      <div class="topic-item"><div class="topic-num">4</div><div class="topic-name">Kimyasal Tepkimelerde Enerji</div><div class="topic-count">5 soru</div></div>
+      <div class="topic-item"><div class="topic-num">5</div><div class="topic-name">Kimyasal Tepkimelerde Hız</div><div class="topic-count">4 soru</div></div>
+      <div class="topic-item"><div class="topic-num">6</div><div class="topic-name">Kimyasal Tepkimelerde Denge</div><div class="topic-count">7 soru</div></div>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Teste Başla →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="s-quiz">
+    <div class="quiz-top">
+      <div class="q-label">Soru <span id="qn">1</span>/20</div>
+      <div class="timer-pill" id="timer">⏱ <span id="tv">30</span>s</div>
+      <div style="font-size:0.8rem;color:var(--gray);">Puan: <b id="sc">0</b></div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="pf" style="width:5%"></div></div>
+    <div id="ttag" class="topic-tag"></div>
+    <div class="q-card">
+      <div id="qt" class="q-text"></div>
+      <div id="qf" class="q-formula" style="display:none"></div>
+    </div>
+    <div class="options" id="opts"></div>
+    <div class="fb-box" id="fb"></div>
+    <button class="btn-next" id="bn" onclick="next()">Sonraki →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="s-result">
+    <div class="result-banner">
+      <div class="rb-score" id="rs">0<span class="rb-denom">/100</span></div>
+      <div class="rb-grade" id="rg"></div>
+      <div class="rb-msg" id="rm"></div>
+    </div>
+    <div class="res-stats">
+      <div class="rs c"><div class="rn" id="rc">0</div><div class="rl">Doğru</div></div>
+      <div class="rs w"><div class="rn" id="rw">0</div><div class="rl">Yanlış</div></div>
+      <div class="rs t"><div class="rn" id="rt">0</div><div class="rl">Sn Harcandı</div></div>
+    </div>
+    <div class="breakdown" id="bd"></div>
+    <button class="btn-again" onclick="reset()">Tekrar Oyna →</button>
+  </div>
+
+</div>
+<script>
+const QS=[
+  {u:"Çözünürlük",q:"Aşağıdaki tanımların hangisi doygun çözelti için doğrudur?",o:["Daha fazla çözünen eklenebilir","Belirli sıcaklıkta maksimum çözünen içerir","En az çözünen içerir","Doygunluğu aşmış çözeltidir"],c:1,e:"Doygun çözelti; belirli sıcaklık ve basınçta maksimum miktarda çözünen içerir. Artık çözünen eklenemez."},
+  {u:"Çözünürlük",q:"20°C'de bir tuzun çözünürlüğü 36 g/100 g su ise 200 g suda en fazla kaç gram tuz çözülür?",o:["18 g","36 g","72 g","144 g"],c:2,e:"Çözünürlük 36 g/100 g su → 200 g suda: 36 × 2 = 72 g çözülür."},
+  {u:"Çözünürlük",q:"Henry Yasası'na göre gazların çözünürlüğü ile basınç arasındaki ilişki nasıldır?",o:["Basınç artarsa çözünürlük azalır","Basınç artarsa çözünürlük artar","Basınç değişimi çözünürlüğü etkilemez","Basınç ile çözünürlük üstel ilişkilidir"],c:1,e:"Henry Yasası: Gazın çözünürlüğü, sıvı üzerindeki kısmi basınçla doğru orantılıdır. Basınç arttıkça daha fazla gaz çözünür (örn. gazlı içecekler)."},
+  {u:"Çözünürlük",q:"Sıcaklık artırıldığında gazların çözünürlüğü nasıl değişir?",o:["Artar","Azalır","Değişmez","Önce artar sonra azalır"],c:1,e:"Gazların çözünürlüğü sıcaklık artışıyla azalır. Isınan sularda çözünmüş O₂ azalır, bu yüzden balıklar sıcak suda nefes alamaz."},
+  {u:"Tepkimelerde Enerji",q:"Ekzotermik tepkime için aşağıdakilerden hangisi doğrudur?",o:["ΔH > 0, çevreden ısı alınır","ΔH < 0, çevreye ısı verilir","ΔH = 0, ısı alışverişi yoktur","ΔH > 0, ürünlerin enerjisi daha yüksektir"],c:1,e:"Ekzotermik tepkimelerde sistem çevreye ısı verir → ΔH < 0. Ürünlerin entalpisi reaktiflerden düşüktür."},
+  {u:"Oluşum Entalpisi",q:"Verilen standart oluşum entalpilerini kullanarak CH₄'ün ΔHf° değerini bulunuz.",f:"CH₄ + 2O₂ → CO₂ + 2H₂O  ΔH = −890 kJ\nΔHf°(CO₂) = −393 kJ/mol\nΔHf°(H₂O) = −286 kJ/mol\nΔHf°(O₂) = 0",o:["−75 kJ/mol","+75 kJ/mol","−211 kJ/mol","−965 kJ/mol"],c:0,e:"ΔH = [ΔHf°(CO₂) + 2·ΔHf°(H₂O)] − ΔHf°(CH₄)\n−890 = [−393 + 2(−286)] − ΔHf°(CH₄)\n−890 = −965 − ΔHf°(CH₄)\nΔHf°(CH₄) = −75 kJ/mol"},
+  {u:"Bağ Enerjileri",q:"Bağ enerjileri verilen N₂ + 3H₂ → 2NH₃ tepkimesinin ΔH değeri kaçtır?",f:"N≡N: 945 kJ/mol | H−H: 436 kJ/mol | N−H: 391 kJ/mol",o:["−93 kJ","+93 kJ","−2346 kJ","+2253 kJ"],c:0,e:"Kırılan bağlar: N≡N + 3×H−H = 945 + 1308 = 2253 kJ\nOluşan bağlar: 2×3×N−H = 2346 kJ\nΔH = 2253 − 2346 = −93 kJ"},
+  {u:"Hess Yasası",q:"Hess Yasası kullanılarak C + ½O₂ → CO tepkimesinin ΔH değerini bulunuz.",f:"(1) C + O₂ → CO₂          ΔH₁ = −393 kJ\n(2) 2CO + O₂ → 2CO₂     ΔH₂ = −566 kJ",o:["−110 kJ","+110 kJ","−566 kJ","−959 kJ"],c:0,e:"(1) kullan: C + O₂ → CO₂  ΔH = −393 kJ\n(2)'yi ikiye böl ve tersine çevir: CO₂ → CO + ½O₂  ΔH = +283 kJ\nToplam: −393 + 283 = −110 kJ"},
+  {u:"Tepkimelerde Enerji",q:"Potansiyel enerji – tepkime koordinatı grafiğinde aktivasyon enerjisi neyi ifade eder?",o:["Reaktifler ile ürünler arasındaki enerji farkını (ΔH)","Reaktiflerden geçiş haline ulaşmak için gereken minimum enerjiyi","Tepkimenin yayımladığı toplam ısıyı","Ürünlerin toplam bağ enerjisini"],c:1,e:"Aktivasyon enerjisi (Ea), reaktiflerin aktivasyon kompleksine ulaşabilmesi için gereken minimum enerjidir. Katalizör bu enerjiyi düşürerek tepkimeyi hızlandırır."},
+  {u:"Tepkime Hızı",q:"Çarpışma teorisine göre tepkimenin gerçekleşmesi için zorunlu koşul nedir?",o:["Taneciklerin sadece çarpışması yeterlidir","Taneciklerin yeterli enerji ve uygun yönelimle çarpışması gerekir","Katalizörün mutlaka bulunması gerekir","Sıcaklığın 100°C üzerinde olması gerekir"],c:1,e:"Çarpışma teorisi: Tepkime için tanecikler hem aktivasyon enerjisini karşılayan kinetik enerjiyle hem de uygun geometrik yönelimde çarpışmalıdır."},
+  {u:"Tepkime Hızı",q:"Hız = k[A][B]² bağıntısı geçerliyse [A] 2 kat, [B] 3 kat artırılırsa hız kaç kat artar?",o:["6 kat","9 kat","18 kat","12 kat"],c:2,e:"Yeni hız = k·(2A)·(3B)² = k·2·9·[A][B]² = 18·hız₀\nHız 18 kat artar."},
+  {u:"Tepkime Hızı",q:"Katalizörün tepkime hızına etkisi aşağıdakilerden hangisidir?",o:["Aktivasyon enerjisini artırarak hızı düşürür","Aktivasyon enerjisini düşürerek hızı artırır","Denge sabitini (Kc) değiştirir","Tepkime ısısını (ΔH) değiştirir"],c:1,e:"Katalizör alternatif mekanizma sağlayarak Ea'yı düşürür → daha fazla tanecik eşiği aşar → hız artar. ΔH ve Kc değerleri değişmez."},
+  {u:"Tepkime Hızı",q:"Heterojen faz tepkimelerinde katı maddenin toz haline getirilmesi tepkime hızını nasıl etkiler?",o:["Hız azalır çünkü kütle değişmez","Hız değişmez","Hız artar çünkü temas yüzeyi artar","Denge sola kayar"],c:2,e:"Toz hale getirme → temas yüzeyi artar → birim zamanda çarpışma sayısı artar → tepkime hızı artar. Heterojen tepkimelerde yüzey alanı kritik faktördür."},
+  {u:"Kimyasal Denge",q:"Tersinir bir tepkimede kimyasal denge hangi koşulda kurulur?",o:["Tüm reaktifler tükendiğinde","İleri ve geri tepkime hızları eşitlendiğinde","Derişimler sıfıra yaklaştığında","Sıcaklık sabit kaldığında"],c:1,e:"Kimyasal denge dinamik bir denge olup ileri tepkime hızı = geri tepkime hızı olduğunda kurulur. Derişimler sabit kalır ama tepkimeler sürer."},
+  {u:"Kimyasal Denge",q:"A(g) ⇌ 2B(g) için Kc = 4 ise [A] = 1 M olduğunda denge [B] derişimi kaçtır?",f:"Kc = [B]² / [A] = 4",o:["1 M","2 M","4 M","0,5 M"],c:1,e:"Kc = [B]²/[A] → [B]² = 4 × 1 = 4 → [B] = 2 M"},
+  {u:"Dengeyi Etkileyen Faktörler",q:"2SO₂(g) + O₂(g) ⇌ 2SO₃(g) tepkimesinde toplam basınç artırılırsa denge nasıl değişir?",o:["Sola kayar (mol sayısı artar)","Sağa kayar (mol sayısı azalır)","Değişmez","Kc değeri artar"],c:1,e:"Δn = 2 − (2+1) = −1. Basınç artarsa denge toplam mol sayısını azaltan tarafa (sağa) kayar. Kc yalnızca sıcaklığa bağlıdır."},
+  {u:"Sulu Çözelti Dengeleri",q:"25°C'de suyun oto-iyonizasyonu için Ksu değeri kaçtır?",f:"H₂O(s) ⇌ H⁺(aq) + OH⁻(aq)",o:["Ksu = 10⁻⁷","Ksu = 10⁻¹⁴","Ksu = 10⁻⁷ mol/L","Ksu = 1"],c:1,e:"Ksu = [H⁺][OH⁻] = 10⁻¹⁴ mol²/L² (25°C). Saf suda [H⁺] = [OH⁻] = 10⁻⁷ M → pH = 7."},
+  {u:"Asit-Baz pH",q:"0,1 M HCl (kuvvetli asit) çözeltisinin pH değeri kaçtır?",o:["pH = 13","pH = 7","pH = 1","pH = 0,1"],c:2,e:"HCl kuvvetli asit → tam iyonlaşır. [H⁺] = 0,1 M = 10⁻¹ M → pH = −log(10⁻¹) = 1"},
+  {u:"Asit-Baz pH",q:"Ka = 1,8 × 10⁻⁵ olan 0,1 M CH₃COOH çözeltisindeki yaklaşık [H⁺] değeri kaçtır?",f:"Zayıf asit için: [H⁺] = √(Ka · Ca)",o:["1,8 × 10⁻⁵ M","1,34 × 10⁻³ M","0,1 M","1,8 × 10⁻⁶ M"],c:1,e:"[H⁺] = √(Ka × Ca) = √(1,8×10⁻⁵ × 0,1) = √(1,8×10⁻⁶) ≈ 1,34×10⁻³ M"},
+  {u:"Titrasyon",q:"Kuvvetli asit–kuvvetli baz titrasyonunda denklik noktasında çözeltinin pH değeri kaçtır?",o:["pH < 7 (asidik)","pH > 7 (bazik)","pH = 7 (nötr)","pH = pKa"],c:2,e:"Kuvvetli asit + kuvvetli baz → oluşan tuz hidroliz olmaz. Denklik noktasında yalnızca su oluşur → pH = 7 (25°C)."}
+];
+
+let sh=[],cur=0,score=0,correct=0,wrong=0,elapsed=0;
+let timerInt=null,timeLeft=30,answered=false,topicData={};
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function startQuiz(){
+  sh=shuffle(QS);cur=0;score=0;correct=0;wrong=0;elapsed=0;topicData={};
+  sh.forEach(q=>{if(!topicData[q.u])topicData[q.u]={c:0,t:0};topicData[q.u].t++;});
+  show('s-quiz');load();
+}
+function load(){
+  answered=false;timeLeft=30;
+  const q=sh[cur];
+  document.getElementById('qn').textContent=cur+1;
+  document.getElementById('sc').textContent=score;
+  document.getElementById('pf').style.width=((cur/20)*100)+'%';
+  document.getElementById('ttag').textContent=q.u;
+  document.getElementById('qt').textContent=q.q;
+  const qf=document.getElementById('qf');
+  if(q.f){qf.style.display='block';qf.textContent=q.f;}else{qf.style.display='none';}
+  const keys=['A','B','C','D'],opts=document.getElementById('opts');
+  opts.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="opt-badge">${keys[i]}</span><span>${o}</span>`;
+    btn.onclick=()=>pick(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb-box';
+  document.getElementById('fb').innerHTML='';
+  document.getElementById('bn').className='btn-next';
+  clearInterval(timerInt);updateTimer();
+  timerInt=setInterval(tick,1000);
+}
+function tick(){timeLeft--;elapsed++;updateTimer();if(timeLeft<=0){clearInterval(timerInt);if(!answered)timeUp();}}
+function updateTimer(){
+  document.getElementById('tv').textContent=timeLeft;
+  document.getElementById('timer').className='timer-pill'+(timeLeft<=10?' hot':'');
+}
+function timeUp(){
+  answered=true;wrong++;markOpts(null);
+  setFb(false,'⏰ Süre doldu!\n'+sh[cur].e);
+  document.getElementById('bn').className='btn-next show';
+}
+function pick(i){
+  if(answered)return;answered=true;clearInterval(timerInt);elapsed+=(30-timeLeft);
+  const q=sh[cur],ok=i===q.c;
+  if(ok){score+=5;correct++;topicData[q.u].c++;}else{wrong++;}
+  document.getElementById('sc').textContent=score;
+  markOpts(i);setFb(ok,(ok?'✓ Doğru!\n':'✗ Yanlış.\n')+q.e);
+  document.getElementById('bn').className='btn-next show';
+}
+function markOpts(sel){
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    b.classList.add('locked');
+    if(i===sh[cur].c)b.classList.add('correct');
+    else if(i===sel)b.classList.add('wrong');
+  });
+}
+function setFb(ok,txt){
+  const fb=document.getElementById('fb');
+  fb.textContent=txt;fb.className='fb-box show '+(ok?'ok':'no');
+}
+function next(){cur++;if(cur>=sh.length)result();else load();}
+function result(){
+  clearInterval(timerInt);document.getElementById('pf').style.width='100%';
+  show('s-result');
+  document.getElementById('rs').innerHTML=score+'<span class="rb-denom">/100</span>';
+  document.getElementById('rc').textContent=correct;
+  document.getElementById('rw').textContent=wrong;
+  document.getElementById('rt').textContent=elapsed;
+  const pct=(correct/20)*100;
+  let g,m;
+  if(pct>=90){g='🏆 Mükemmel';m='AYT\'ye hazırsın!';}
+  else if(pct>=75){g='⭐ Çok İyi';m='Sağlam bir temel kuruyorsun.';}
+  else if(pct>=60){g='👍 İyi';m='Biraz daha pratik yap!';}
+  else if(pct>=40){g='📚 Geliştirilmeli';m='Konuları tekrar gözden geçir.';}
+  else{g='💪 Devam Et';m='Düzenli çalışırsan başarırsın.';}
+  document.getElementById('rg').textContent=g;
+  document.getElementById('rm').textContent=m;
+  const bd=document.getElementById('bd');
+  bd.innerHTML='<div class="bk-head">Konu Bazlı Performans</div>';
+  Object.entries(topicData).forEach(([name,d])=>{
+    const p=d.t>0?Math.round((d.c/d.t)*100):0;
+    bd.innerHTML+=`<div class="bk-row"><div class="bk-name">${name}</div><div class="bk-track"><div class="bk-fill" style="width:${p}%"></div></div><div class="bk-val">${d.c}/${d.t}</div></div>`;
+  });
+}
+function reset(){show('s-start');}
+</script>
+</body>
+</html>

@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angry AYT Teacher – Laboratory Escape</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --acid: #39ff14;
+    --cyan: #00f5ff;
+    --danger: #ff3e3e;
+    --dark: #060810;
+    --panel: #0c1020;
+    --glass: rgba(12,20,40,0.75);
+    --border: rgba(57,255,20,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: #d0e8d0;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(6,8,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo img {
+    width: 40px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(57,255,20,0.5));
+  }
+
+  .nav-logo span {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--acid);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(57,255,20,0.5);
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(208,232,208,0.7);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--acid); }
+
+  section { position: relative; z-index: 1; }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(57,255,20,0.12);
+    border: 1px solid var(--border);
+    color: var(--acid);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: pulse-border 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%,100% { box-shadow: 0 0 0 rgba(57,255,20,0.2); }
+    50% { box-shadow: 0 0 20px rgba(57,255,20,0.4), 0 0 40px rgba(57,255,20,0.1); }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2.8rem, 8vw, 7rem);
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 0.3em;
+    position: relative;
+  }
+
+  .title-angry {
+    display: block;
+    color: var(--danger);
+    text-shadow: 0 0 30px rgba(255,62,62,0.6), 2px 2px 0 #000;
+    animation: glitch-red 4s steps(1) infinite;
+  }
+
+  .title-ayt {
+    display: block;
+    color: var(--acid);
+    text-shadow: 0 0 30px rgba(57,255,20,0.6), 2px 2px 0 #000;
+    animation: glitch-green 4s steps(1) infinite 0.3s;
+  }
+
+  .title-teacher {
+    display: block;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,255,255,0.3), 2px 2px 0 #000;
+  }
+
+  @keyframes glitch-red {
+    0%,95%,100% { transform: translate(0); clip-path: none; }
+    96% { transform: translate(-3px, 1px); clip-path: inset(20% 0 60% 0); }
+    97% { transform: translate(3px, -1px); clip-path: inset(60% 0 20% 0); }
+    98% { transform: translate(-2px, 2px); clip-path: inset(40% 0 40% 0); }
+  }
+
+  @keyframes glitch-green {
+    0%,93%,100% { transform: translate(0); clip-path: none; }
+    94% { transform: translate(4px, -2px); clip-path: inset(10% 0 70% 0); }
+    95% { transform: translate(-4px, 2px); clip-path: inset(70% 0 10% 0); }
+    96% { transform: translate(2px, -1px); clip-path: inset(30% 0 50% 0); }
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    color: rgba(208,232,208,0.6);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 4rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 36px;
+    border-radius: 3px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--acid);
+    color: #050a05;
+    box-shadow: 0 0 20px rgba(57,255,20,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .btn-primary:hover {
+    background: #5fff3a;
+    box-shadow: 0 0 40px rgba(57,255,20,0.7), 0 0 80px rgba(57,255,20,0.2);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--acid);
+    border: 1.5px solid var(--acid);
+    box-shadow: 0 0 10px rgba(57,255,20,0.15);
+  }
+  .btn-outline:hover {
+    background: rgba(57,255,20,0.1);
+    box-shadow: 0 0 25px rgba(57,255,20,0.4);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(208,232,208,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Share Tech Mono', monospace;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--acid), transparent);
+    animation: extend 1.5s ease-in-out infinite;
+  }
+
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @keyframes extend { 0%,100% { transform: scaleY(0.5); opacity: 0.4; } 50% { opacity: 1; } }
+
+  .scanline {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--acid), var(--cyan), var(--acid), transparent);
+    opacity: 0.4;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  #about {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--acid);
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: rgba(208,232,208,0.75);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 2rem;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: rgba(208,232,208,0.9);
+  }
+
+  .feat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--acid);
+    box-shadow: 0 0 8px var(--acid);
+    flex-shrink: 0;
+  }
+
+  .lab-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lab-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--acid), var(--cyan));
+  }
+
+  .lab-screen {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--acid);
+    line-height: 2;
+    white-space: pre-line;
+  }
+
+  .cursor { display: inline-block; animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .stat-card {
+    background: rgba(57,255,20,0.06);
+    border: 1px solid rgba(57,255,20,0.2);
+    border-radius: 4px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--acid);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(208,232,208,0.5);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  #trailer {
+    padding: 6rem 2rem;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .trailer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .video-frame {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #000;
+    margin-top: 3rem;
+    box-shadow: 0 0 60px rgba(57,255,20,0.1), 0 0 120px rgba(0,245,255,0.05);
+  }
+
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+    color: rgba(208,232,208,0.4);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    gap: 1rem;
+  }
+
+  .play-icon {
+    width: 72px; height: 72px;
+    border: 2px solid rgba(57,255,20,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse-border 2s infinite;
+  }
+
+  .play-icon svg { width: 28px; height: 28px; fill: var(--acid); margin-left: 4px; }
+
+  #download {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .download-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .dl-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .dl-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(57,255,20,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .dl-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(57,255,20,0.15), 0 0 0 1px rgba(57,255,20,0.3);
+  }
+
+  .dl-card.android { border-color: rgba(57,255,20,0.25); }
+  .dl-card.windows::after {
+    background: radial-gradient(circle at 50% 0%, rgba(0,245,255,0.07) 0%, transparent 70%);
+  }
+  .dl-card.windows { border-color: rgba(0,245,255,0.25); }
+  .dl-card.windows:hover { box-shadow: 0 20px 60px rgba(0,245,255,0.15), 0 0 0 1px rgba(0,245,255,0.3); }
+
+  .dl-os-icon {
+    width: 60px; height: 60px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .dl-os-icon svg { width: 100%; height: 100%; }
+
+  .dl-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .dl-info {
+    font-size: 0.85rem;
+    color: rgba(208,232,208,0.5);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 1.8rem;
+  }
+
+  .btn-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 3px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-download::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: skewX(-20deg);
+    transition: left 0.5s;
+  }
+
+  .btn-download:hover::before { left: 120%; }
+
+  .android-dl {
+    background: linear-gradient(135deg, #3ddc84 0%, #00b04f 100%);
+    color: #052a0f;
+    box-shadow: 0 4px 20px rgba(57,255,20,0.3);
+  }
+  .android-dl:hover {
+    box-shadow: 0 8px 40px rgba(57,255,20,0.5);
+    transform: translateY(-1px);
+  }
+
+  .windows-dl {
+    background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+    color: #001a2c;
+    box-shadow: 0 4px 20px rgba(0,245,255,0.3);
+  }
+  .windows-dl:hover {
+    box-shadow: 0 8px 40px rgba(0,245,255,0.5);
+    transform: translateY(-1px);
+  }
+
+  .dl-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-size: 0.7rem;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .badge-android { background: rgba(61,220,132,0.15); color: #3ddc84; border: 1px solid rgba(61,220,132,0.3); }
+  .badge-windows { background: rgba(0,180,216,0.15); color: #00b4d8; border: 1px solid rgba(0,180,216,0.3); }
+
+  .version-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: rgba(208,232,208,0.35);
+    letter-spacing: 2px;
+    margin-top: 1.5rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: rgba(208,232,208,0.3);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    color: var(--acid);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .download-cards { grid-template-columns: 1fr; }
+    .about-grid { gap: 3rem; }
+  }
+
+  #apology-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    animation: fadeInOverlay 0.5s ease;
+  }
+
+  @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+
+  #apology-modal {
+    background: var(--panel);
+    border: 1px solid rgba(255,62,62,0.4);
+    border-radius: 6px;
+    max-width: 580px;
+    width: 100%;
+    padding: 2.5rem 2.5rem 2rem;
+    position: relative;
+    box-shadow: 0 0 60px rgba(255,62,62,0.15), 0 0 120px rgba(57,255,20,0.05);
+    animation: slideUpModal 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes slideUpModal {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  #apology-modal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--danger), var(--acid), var(--cyan));
+    border-radius: 6px 6px 0 0;
+  }
+
+  .modal-warning-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,62,62,0.12);
+    border: 1px solid rgba(255,62,62,0.3);
+    color: var(--danger);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .modal-title span { color: var(--danger); }
+
+  .modal-body {
+    font-size: 0.95rem;
+    color: rgba(208,232,208,0.75);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-date-box {
+    background: rgba(57,255,20,0.07);
+    border: 1px solid rgba(57,255,20,0.25);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .modal-date-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(208,232,208,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .modal-date-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--acid);
+    text-shadow: 0 0 12px rgba(57,255,20,0.5);
+  }
+
+  .modal-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(57,255,20,0.2), transparent);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-games-hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .modal-games-hint::before {
+    content: '▶';
+    font-size: 0.65rem;
+    color: var(--acid);
+  }
+
+  .modal-close-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--danger), #cc0000);
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(255,62,62,0.3);
+  }
+
+  .modal-close-btn:hover {
+    background: linear-gradient(135deg, #ff5555, var(--danger));
+    box-shadow: 0 8px 40px rgba(255,62,62,0.5);
+    transform: translateY(-1px);
+  }
+
+  #games {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .game-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .game-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(57,255,20,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .game-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(57,255,20,0.5);
+    box-shadow: 0 20px 60px rgba(57,255,20,0.15), 0 0 0 1px rgba(57,255,20,0.3);
+  }
+
+  .game-icon {
+    font-size: 2.8rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(57,255,20,0.4));
+  }
+
+  .game-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .game-desc {
+    font-size: 0.85rem;
+    color: rgba(208,232,208,0.55);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  .game-play-btn {
+    margin-top: 0.5rem;
+    padding: 8px 24px;
+    background: rgba(57,255,20,0.1);
+    border: 1px solid rgba(57,255,20,0.35);
+    color: var(--acid);
+    border-radius: 3px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .game-card:hover .game-play-btn {
+    background: rgba(57,255,20,0.2);
+    box-shadow: 0 0 20px rgba(57,255,20,0.3);
+  }
+
+  @media (max-width: 768px) {
+    .games-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .games-grid { grid-template-columns: 1fr; }
+    #apology-modal { padding: 1.8rem 1.4rem 1.4rem; }
+    .modal-title { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<audio id="button-sound" src="Sounds/button.mp3" preload="auto"></audio>
+<audio id="background-music" src="Sounds/background_music.mp3" loop preload="auto"></audio>
+<audio id="serdar-sound" src="Sounds/serdar.mp3" preload="auto"></audio>
+
+<div id="apology-overlay">
+  <div id="apology-modal">
+    <div class="modal-warning-badge">⚠ DUYURU</div>
+    <h2 class="modal-title">Özür Dileriz,<br><span>Oyun Henüz Hazır Değil</span></h2>
+    <div class="modal-body">
+      Angry AYT Teacher'ı sabırsızlıkla beklediğiniz için teşekkür ederiz. Oyunumuz hâlâ geliştirme aşamasında — en iyi deneyimi sunabilmek için biraz daha zamana ihtiyacımız var. Sabır ve desteğiniz bizim için çok değerli.
+    </div>
+    <div class="modal-date-box">
+      <div>
+        <div class="modal-date-label">Tahmini Çıkış Tarihi</div>
+        <div class="modal-date-val">4 Temmuz 2026</div>
+      </div>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-games-hint">
+      Beklerken oynamanız için mini oyunlar sizi bekliyor!
+    </div>
+    <button class="modal-close-btn" onclick="closeModal(); window.location.hash='#games';">Tamam, Mini Oyunları Göster →</button>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <img src="logo.png" alt="Logo">
+    <span>Mehmet Alp Yiğitoğlu'nun Kimya Proje Ödevi</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Hakkında</a></li>
+    <li><a href="#games">Mini Oyunlar</a></li>
+    <li><a href="#trailer">Trailer</a></li>
+    <li><a href="#download">İndir</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-badge">🧪 LABORATORY ESCAPE GAME</div>
+
+  <h1 class="hero-title">
+    <span class="title-angry">ANGRY</span>
+    <span class="title-ayt">AYT</span>
+    <span class="title-teacher">TEACHER</span>
+  </h1>
+
+  <p class="hero-subtitle">Laboratuvardan kaç — Hayatta kal</p>
+
+  <div class="hero-cta">
+    <a href="#trailer" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Trailer İzle
+    </a>
+    <a href="#download" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+      Hemen İndir
+    </a>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>KAYDIRIN</span>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-label">// OYUN HAKKINDA</p>
+      <h2 class="section-title">Laboratuvardan<br>Kaçabilecek misin?</h2>
+      <p>
+        Angry AYT Teacher'da kilitli bir laboratuvarda mahsur kaldın. Kızgın öğretmen seni her köşede bekliyor, tehlikeli kimyasallar etrafını sarıyor. Bulmacaları çöz, ipuçlarını topla ve vaktin dolmadan çıkışı bul.
+      </p>
+      <p>
+        Hızını, zekânı ve sinirlerini test edecek bu gerilim dolu kaçış macerasında her odanın ayrı bir gizemi var. Yanlış hamle yapma — yoksa öğretmen seni bulur.
+      </p>
+      <ul class="feature-list">
+        <li><span class="feat-dot"></span>Bağımlılık yapan bulmacalar ve gizemli odalar</li>
+        <li><span class="feat-dot"></span>Kızgın öğretmen kovalama sekansları</li>
+        <li><span class="feat-dot"></span>Atmosferik laboratuvar ortamı ve ses tasarımı</li>
+        <li><span class="feat-dot"></span>Android & Windows tam destek</li>
+      </ul>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="lab-panel">
+        <div class="lab-screen" id="terminal-text">
+&gt; SİSTEM BAŞLATILIYOR...
+&gt; LAB_SECURITY: AKTİF
+&gt; ÇIKIŞ_KAPISI: KİLİTLİ
+&gt; TEHDİT_SEVİYESİ: KRİTİK
+&gt; ÖĞRETMEN_KONUMU: YAKLAŞIYOR
+&gt; KAÇIŞ_PROTOKOLÜ: BAŞLAT<span class="cursor">█</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card reveal reveal-delay-1">
+          <span class="stat-num" id="cnt-levels">12</span>
+          <span class="stat-label">Bölüm</span>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <span class="stat-num">2</span>
+          <span class="stat-label">Platform</span>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Gerilim</span>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Çıkış</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<section id="games">
+  <p class="section-label reveal">// BEKLERKENKİ EĞLENCE</p>
+  <h2 class="section-title reveal">Mini Oyunlar</h2>
+  <p class="reveal" style="color: rgba(208,232,208,0.6); max-width: 520px; margin: 0 auto;">
+    Ana oyun hazırlanırken sıkılmamanız için laboratuvardan kaçan mini oyunlar burada!
+  </p>
+
+  <div class="games-grid">
+    <a href="Games/game1.html" target="_blank" class="game-card reveal">
+      <div class="game-icon">🧪</div>
+      <div class="game-name">Hafıza Oyunu</div>
+      <div class="game-desc">Games/game1.html</div>
+      <div class="game-play-btn">▶ Oyna</div>
+    </a>
+    <a href="Games/game2.html" target="_blank" class="game-card reveal reveal-delay-1">
+      <div class="game-icon">⚗️</div>
+      <div class="game-name">Kimya Quiz</div>
+      <div class="game-desc">Games/game2.html</div>
+      <div class="game-play-btn">▶ Oyna</div>
+    </a>
+
+
+  </div>
+
+</section>
+
+<div class="scanline"></div>
+
+<section id="trailer">
+  <div class="trailer-inner">
+    <p class="section-label reveal">// OFİCİAL TRAILER</p>
+    <h2 class="section-title reveal">Oyunu Gör,<br>Kalbini Hisset</h2>
+
+    <div class="video-frame reveal">
+      <!--
+        TRAILER EKLEMEK İÇİN:
+        Bu placeholder'ı kaldır ve YouTube embed kodunu yapıştır.
+        Örnek: <iframe src="https://www.youtube.com/embed/VIDEO_ID_BURAYA" allowfullscreen></iframe>
+      -->
+      <div class="video-placeholder">
+        <div class="play-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span>TRAILER YAKINDA</span>
+        <span style="opacity:0.5; font-size:0.75rem">ÇOK YAKINDA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<section id="download">
+  <p class="section-label reveal">// İNDİR</p>
+  <h2 class="section-title reveal">Maceraya Başla</h2>
+  <p class="reveal" style="color: rgba(208,232,208,0.6); max-width: 500px; margin: 0 auto;">
+    Android veya Windows için ücretsiz indir. Kurulum dosyasını çalıştır, başla.
+  </p>
+
+  <div class="download-cards">
+        <div class="dl-card android reveal">
+      <div class="dl-badge badge-android">Mobil</div>
+      <div class="dl-os-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#3ddc84" d="M12 30a2 2 0 0 0 2 2h1v5.5a2.5 2.5 0 0 0 5 0V32h2v5.5a2.5 2.5 0 0 0 5 0V32h1a2 2 0 0 0 2-2V16H12v14zm17-26l2.5-3.5 1.5 1-2.7 3.9A11.9 11.9 0 0 1 36 14H12a11.9 11.9 0 0 1 5.7-8.6L15 1.5l1.5-1L19 4a11.9 11.9 0 0 1 10 0zM19 10a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM8 16a2.5 2.5 0 0 0-2.5 2.5v9a2.5 2.5 0 0 0 5 0v-9A2.5 2.5 0 0 0 8 16zm32 0a2.5 2.5 0 0 0-2.5 2.5v9a2.5 2.5 0 0 0 5 0v-9A2.5 2.5 0 0 0 40 16z"/>
+        </svg>
+      </div>
+      <div class="dl-title">Android</div>
+      <div class="dl-info">Android 8.0+ · APK · ~150 MB</div>
+      <a href="angry-ayt-teacher-android.apk" download class="btn-download android-dl">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+        Android İndir
+      </a>
+    </div>
+
+        <div class="dl-card windows reveal reveal-delay-1">
+      <div class="dl-badge badge-windows">PC</div>
+      <div class="dl-os-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#00b4d8" d="M4 8.4L20.6 6v15.3H4zm0 16H20.6V40L4 37.6zm18.8-18l21.2-3v18.4H22.8zm0 16H44V43L22.8 40z"/>
+        </svg>
+      </div>
+      <div class="dl-title">Windows</div>
+      <div class="dl-info">Windows 10/11 · EXE Setup · ~200 MB</div>
+      <a href="angry-ayt-teacher-setup.exe" download class="btn-download windows-dl">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+        Windows İndir
+      </a>
+    </div>
+  </div>
+
+  <p class="version-note reveal">v1.0.0 — 2025 · Ücretsiz · Reklamsız</p>
+</section>
+
+<footer>
+  <div class="footer-logo">ANGRY AYT TEACHER</div>
+  <p>© 2025 — Tüm hakları saklıdır · Laboratory Escape Game</p>
+</footer>
+
+<script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+let W, H;
+const particles = [];
+const COLORS = ['rgba(57,255,20,', 'rgba(0,245,255,', 'rgba(255,62,62,'];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 2 + 0.5;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = -Math.random() * 0.6 - 0.1;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.life = 0;
+    this.maxLife = Math.random() * 300 + 200;
+    this.pulse = Math.random() * Math.PI * 2;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.pulse += 0.03;
+    this.life++;
+    const ratio = this.life / this.maxLife;
+    this.currentAlpha = this.alpha * Math.sin(ratio * Math.PI);
+    if (this.life >= this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r + Math.sin(this.pulse) * 0.5, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + this.currentAlpha + ')';
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) {
+  const p = new Particle();
+  p.life = Math.random() * p.maxLife;
+  particles.push(p);
+}
+
+function drawHexGrid() {
+  const size = 40;
+  const w = size * 2;
+  const h = Math.sqrt(3) * size;
+  ctx.strokeStyle = 'rgba(57,255,20,0.04)';
+  ctx.lineWidth = 0.5;
+  for (let row = -1; row < H / h + 1; row++) {
+    for (let col = -1; col < W / w + 1; col++) {
+      const x = col * w * 0.75;
+      const y = row * h + (col % 2 === 0 ? 0 : h / 2);
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 6;
+        const px = x + size * Math.cos(angle);
+        const py = y + size * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+}
+
+let t = 0;
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  drawHexGrid();
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  t += 0.3;
+  const scanY = (t % (H + 200)) - 100;
+  const grad = ctx.createLinearGradient(0, scanY - 60, 0, scanY + 60);
+  grad.addColorStop(0, 'transparent');
+  grad.addColorStop(0.5, 'rgba(57,255,20,0.03)');
+  grad.addColorStop(1, 'transparent');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, scanY - 60, W, 120);
+
+  requestAnimationFrame(loop);
+}
+loop();
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(r => observer.observe(r));
+
+const termLines = [
+  '> SİSTEM BAŞLATILIYOR...',
+  '> LAB_SECURITY: AKTİF',
+  '> ÇIKIŞ_KAPISI: KİLİTLİ',
+  '> TEHDİT_SEVİYESİ: KRİTİK',
+  '> ÖĞRETMEN_KONUMU: YAKLAŞIYOR',
+  '> KAÇIŞ_PROTOKOLÜ: BAŞLAT'
+];
+const termEl = document.getElementById('terminal-text');
+let lineIdx = 0, charIdx = 0, currentText = '';
+function typeWriter() {
+  if (lineIdx < termLines.length) {
+    if (charIdx < termLines[lineIdx].length) {
+      currentText += termLines[lineIdx][charIdx];
+      charIdx++;
+      termEl.innerHTML = currentText + '<span class="cursor">█</span>';
+      setTimeout(typeWriter, 35);
+    } else {
+      currentText += '\n';
+      lineIdx++;
+      charIdx = 0;
+      setTimeout(typeWriter, 400);
+    }
+  } else {
+    termEl.innerHTML = currentText + '<span class="cursor">█</span>';
+  }
+}
+
+function closeModal() {
+  const overlay = document.getElementById('apology-overlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+setTimeout(typeWriter, 1200);
+
+// Sound effects
+const buttonSound = document.getElementById('button-sound');
+const bgMusic = document.getElementById('background-music');
+const serdarSound = document.getElementById('serdar-sound');
+
+// Play button sound on button clicks
+document.querySelectorAll('button, .btn, .btn-download, .modal-close-btn, .game-play-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttonSound.currentTime = 0;
+    buttonSound.play().catch(e => console.log('Button sound failed:', e));
+  });
+});
+
+// Background music toggle button
+let musicPlaying = true;
+const musicToggle = document.createElement('button');
+musicToggle.textContent = '🎵 Music On';
+musicToggle.style.position = 'fixed';
+musicToggle.style.bottom = '20px';
+musicToggle.style.right = '20px';
+musicToggle.style.zIndex = '1000';
+musicToggle.style.padding = '10px 15px';
+musicToggle.style.background = 'var(--cyan)';
+musicToggle.style.color = '#000';
+musicToggle.style.border = 'none';
+musicToggle.style.borderRadius = '5px';
+musicToggle.style.cursor = 'pointer';
+musicToggle.style.fontFamily = 'Orbitron, monospace';
+musicToggle.style.fontSize = '0.8rem';
+musicToggle.style.fontWeight = '700';
+musicToggle.style.letterSpacing = '1px';
+musicToggle.style.textTransform = 'uppercase';
+musicToggle.style.boxShadow = '0 4px 10px rgba(57,255,20,0.3)';
+musicToggle.style.transition = 'all 0.3s';
+document.body.appendChild(musicToggle);
+
+// Try to play music on load
+bgMusic.play().catch(() => {
+  musicPlaying = false;
+  musicToggle.textContent = '🎵 Music Off';
+  musicToggle.style.background = 'var(--acid)';
+});
+
+musicToggle.addEventListener('click', () => {
+  if (musicPlaying) {
+    bgMusic.pause();
+    musicToggle.textContent = '🎵 Music Off';
+    musicToggle.style.background = 'var(--acid)';
+  } else {
+    bgMusic.play().catch(e => console.log('Background music failed:', e));
+    musicToggle.textContent = '🎵 Music On';
+    musicToggle.style.background = 'var(--cyan)';
+  }
+  musicPlaying = !musicPlaying;
+});
+
+// Easter egg button
+const serdarBtn = document.createElement('button');
+serdarBtn.textContent = 'Serdar!';
+serdarBtn.style.marginTop = '10px';
+serdarBtn.style.padding = '8px 16px';
+serdarBtn.style.background = 'var(--danger)';
+serdarBtn.style.color = '#fff';
+serdarBtn.style.border = 'none';
+serdarBtn.style.borderRadius = '3px';
+serdarBtn.style.cursor = 'pointer';
+serdarBtn.style.fontFamily = 'Orbitron, monospace';
+serdarBtn.style.fontSize = '0.7rem';
+serdarBtn.style.fontWeight = '700';
+serdarBtn.style.letterSpacing = '2px';
+serdarBtn.style.textTransform = 'uppercase';
+serdarBtn.style.boxShadow = '0 2px 8px rgba(255,62,62,0.3)';
+serdarBtn.style.transition = 'all 0.3s';
+document.querySelector('footer').appendChild(serdarBtn);
+
+serdarBtn.addEventListener('click', () => {
+  serdarSound.play().catch(e => console.log('Serdar sound failed:', e));
+  serdarBtn.remove();
+});
+</script>
+</body>
+</html>
